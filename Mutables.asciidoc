@@ -1,1 +1,200 @@
 = Mutables
+As `mutables` são variáveis que o WinnetouJs utiliza para salvar de forma rápida alguma informação ao lado do cliente. Podem ser usadas para vários fins, sendo normalmente utilizadas para guardar pequenas informações sobre a sessão do usuário, como tamanho do texto, ids, cor de fundo de uma página, data do último login, etc. As mutables também são responsáveis por atualizar os constructos automaticamente, guardando a mutação atual. 
+
+
+== getMutable
+
+----
+W.getMutable({string} nome_da_mutable)
+----
+
+O método `getMutable` recupera o valor em formato de string do mutable passado.
+Retorna `false` se não tiver sido declarado ainda.
+
+
+=== Exemplos de uso:
+
+[source,javascript]
+----
+let idade = W.getMutable("user_age_usuario1");
+
+console.log(W.getMutable("is_root"));
+
+if(W.getMutable("showMenu")){
+    showMenu();
+}
+----
+
+== setMutable
+
+----
+W.setMutable({string} nome_da_mutable, {string} valor_da_mutable, {boolean?} salvar_no_cliente = true)
+----
+
+O método `setMutable` cria ou atualiza uma `mutable`. 
+Se salvar_no_cliente for dado como `false` irá salvar a mutable apenas na sessão atual, sendo descartada ao fechar o aplicativo. O padrão é `true`.
+
+[source,javascript]
+----
+    W.setMutable("showMenu", "true", false);
+
+    W.setMutable("telas", parseInt(qtd) + 1);
+
+    W.setMutable(`user_${user.id}`, "assinante");
+
+    W.setMutable(`user_age_${user.id}`, user.idade);
+----
+
+== Mutables em constructos
+
+Para usar mutables em constructos basta passar o objeto `mutable` para element do constructo.
+
+[source,javascript]
+----
+let appTexto = W.testeMutables({
+  titulo: {
+    mutable: "texto",
+  },
+  texto: "escreva aqui",
+  action: "saveMutable()",
+});
+
+W.create(appTexto.code, "#app");
+----
+
+Deve ser usado da forma acima para que o constructo possa ser atualizado no evento de `setMutable`, de outra forma ele não será atualizado. Exemplo: 
+
+[source,javascript]
+----
+let appTexto = W.testeMutables({
+  titulo: getMutable("texto"),
+  texto: "escreva aqui",
+  action: "saveMutable()",
+});
+
+// Essa forma ira funcionar, porém não será alterado com setMutable.
+----
+
+== Alterando constructos
+
+A cada `setMutable`, cada constructo que estiver usando o mutable referente será atualizado. Simples assim.
+
+[source,javascript]
+----
+if( !W.getMutable("nome") ) {
+    W.setMutable("nome","Visitante")
+}
+
+let telaSaudacao = W.saudacao({
+    titulo: {
+      mutable: "nome",
+    },
+    texto: "Seja bem-vindo.",
+})
+
+W.create(telaSaudacao.code, "#app");
+
+// Exibe: Visitante, seja bem-vindo.
+if( W.getMutable("nome") === "Visitante") {
+    W.setMutable("nome",prompt("Qual o seu nome?"));
+}
+
+// Inserido : Cláudio
+// Atualiza o constructo e agora mostra: Cláudio, seja bem-vindo.
+
+----
+
+Da próxima vez que for carregado já ira carregar com o mutable atualizado.
+
+== Mutables não persistentes
+
+Alguns behaviours necessitam que a mutable seja esquecida no reload do app, para isso basta setar a última propriedade do método como `false`.
+
+[source,javascript]
+----
+W.setMutable("categoria","carros",false);
+
+----
+
+O padrão é `true`.
+
+== Exemplo postApp
+
+constructos.html
+[source,html]
+----
+<!--post-->
+<div class="winnetou" description="Post">
+  <div class="divTitle" id="[[post]]">
+    <h1>{{nome}}</h1>
+    <h2>{{post}}</h2>
+    <h3>
+      Comentários: {{comentarios}} | Curtidas: {{curtidas}} |
+      Compartilhamentos: {{Compartilhamentos}}
+    </h3>
+    <div>
+      <button onclick="comentar()">Comentar</button>
+      <button onclick="curtir()">Curtir</button>
+      <button onclick="compartilhar()">Compartilhar</button>
+    </div>
+  </div>
+</div>
+
+<!--post-->
+<div class="winnetou" description="Post">
+  <div class="divTitle" id="[[notify]]">
+    <h1>Suas notificações</h1>
+
+    <h3>
+      Comentários: {{comentarios}} <br />
+      Curtidas: {{curtidas}} <br />
+      Compartilhamentos: {{Compartilhamentos}}
+    </h3>
+  </div>
+</div>
+----
+
+main.js
+[source,javascript]
+----
+import { W } from "./winnetou.js";
+// Sempre use a extensão .js para evitar erros
+
+let post = W.post({
+  nome: "Kaue",
+  post: "Entendendo de vez o WinnetouJs",
+  comentarios: { mutable: "comentarios" },
+  curtidas: { mutable: "curtidas" },
+  Compartilhamentos: { mutable: "compartilhamentos" },
+});
+
+let notify = W.notify({
+  comentarios: { mutable: "comentarios" },
+  curtidas: { mutable: "curtidas" },
+  Compartilhamentos: { mutable: "compartilhamentos" },
+});
+
+W.create(post.code, "#app");
+W.create(notify.code, "#app");
+
+// @ts-ignore
+window.comentar = () => {
+  let c = parseInt(W.getMutable("comentarios") || "0");
+  c++;
+  W.setMutable("comentarios", c.toString());
+};
+
+// @ts-ignore
+window.curtir = () => {
+  let c = parseInt(W.getMutable("curtidas") || "0");
+  c++;
+  W.setMutable("curtidas", c.toString());
+};
+
+// @ts-ignore
+window.compartilhar = () => {
+  let c = parseInt(W.getMutable("compartilhamentos") || "0");
+  c++;
+  W.setMutable("compartilhamentos", c.toString());
+};
+----
