@@ -1,4 +1,5 @@
 = Mutables
+
 As `mutables` são variáveis que o WinnetouJs utiliza para salvar de forma rápida alguma informação ao lado do cliente. Podem ser usadas para vários fins, sendo normalmente utilizadas para guardar pequenas informações sobre a sessão do usuário, como tamanho do texto, ids, cor de fundo de uma página, data do último login, etc. As mutables também são responsáveis por atualizar os constructos automaticamente, guardando a mutação atual. 
 
 
