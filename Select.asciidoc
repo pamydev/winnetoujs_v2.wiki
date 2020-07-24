@@ -1,0 +1,229 @@
+= Select
+
+Manipulações facilitadas em Vanilla-JS.
+O select do Winnetou oferece um leque de ferramentas para manipulação do DOM, que são acessadas através do método `W.select()`.
+
+[source,javascript]
+----
+W.select(screen.ids.notify).css("backgroundColor", "red");
+----
+
+== Métodos
+
+Podem ser aninhados, exceto os que começam com "get", pois retornam o valor solicitado.
+
+=== remove
+
+Remove o elemento do DOM
+
+[source,javascript]
+----
+W.select(screen.ids.telaInicial).remove();
+----
+
+=== html
+
+Adiciona via innerHTML a string no elemento, substituindo o conteúdo original
+
+[source,javascript]
+----
+W.select(screen.ids.telaInicial).html("<p>Olá mundo</p>")
+----
+
+=== getHtml
+
+Retorna o innerHTML do elemento passado
+
+[source,javascript]
+----
+W.select(screen.ids.telaInicial).getHtml();
+----
+
+=== getText
+
+Retorna o texto puro do elemento, sem as tags html
+
+[source,javascript]
+----
+W.select(screen.ids.telaInicial).getText();
+----
+
+=== append
+
+Adiciona ao final do elemento a string passada
+
+[source,javascript]
+----
+W.select(screen.ids.telaInicial).append("Bem-vindo");
+----
+
+=== prepend
+
+Adiciona ao inicio do elemento a string passada
+
+[source,javascript]
+----
+W.select(screen.ids.telaInicial).prepend("Bem-vindo");
+----
+
+
+=== css
+
+Altera o css do elemento
+
+[source,javascript]
+----
+W.select(screen.ids.telaInicial).css("color","#ccc");
+----
+
+=== toggleClass
+
+Adiciona ou remove a classe no elemento
+
+[source,javascript]
+----
+W.select(screen.ids.telaInicial).toggleClass("active");
+----
+
+=== addClass
+
+Adiciona a classe no elemento
+
+[source,javascript]
+----
+W.select(screen.ids.telaInicial).addClass("active");
+----
+
+=== removeClass
+
+Remove a classe do elemento
+
+[source,javascript]
+----
+W.select(screen.ids.telaInicial).removeClass("active");
+----
+
+=== hide
+
+Torna o elemento hidden
+
+[source,javascript]
+----
+W.select(screen.ids.telaInicial).hide();
+----
+
+=== show
+
+Torna o elemento visível
+
+[source,javascript]
+----
+W.select(screen.ids.telaInicial).show();
+----
+
+=== getWidth
+
+Retorna a largura em pixels do elemento
+
+[source,javascript]
+----
+W.select(screen.ids.telaInicial).getWidth();
+----
+
+=== getHeight
+
+Retorna a altura em pixels do elemento
+
+[source,javascript]
+----
+W.select(screen.ids.telaInicial).getHeight();
+----
+
+=== getLeft
+
+Retorna o left position do elemento
+
+[source,javascript]
+----
+W.select(screen.ids.telaInicial).getLeft();
+----
+
+=== getTop
+
+Retorna o top position do elemento
+
+[source,javascript]
+----
+W.select(screen.ids.telaInicial).getTop();
+----
+
+=== getGlobalPosition
+
+Retorna um objeto com todas as propriedades de posicionamento e tamanho do elemento
+
+[source,javascript]
+----
+W.select(screen.ids.telaInicial).getGlobalPosition("active");
+----
+
+=== getVal
+
+Retorna o value do elemento, util em inputs
+
+[source,javascript]
+----
+W.select(screen.ids.inputLogin).getVal();
+----
+
+=== setVal
+
+Altera o value de um elemento. Também dispara o evento "onchange".
+
+[source,javascript]
+----
+W.select(screen.ids.inputLogin).setVal("e-mail");
+----
+
+=== getAttr
+
+Retorna o attribute do elemento
+
+[source,javascript]
+----
+W.select(screen.ids.inputLogin).getAttr("data-id");
+----
+
+=== setAttr
+
+Altera o attr de um elemento. 
+
+[source,javascript]
+----
+W.select(screen.ids.inputLogin).setAttr("data-id","usuario0001");
+----
+
+=== isChecked
+
+Retorna se o elemento está checked
+
+[source,javascript]
+----
+W.select(screen.ids.checkTermos).isChecked();
+----
+
+=== getFile
+
+Retorna o file de um objeto file
+
+[source,javascript]
+----
+W.select(screen.ids.perfilPic).getFile();
+----
+
+
+
+
+
+
+
+
