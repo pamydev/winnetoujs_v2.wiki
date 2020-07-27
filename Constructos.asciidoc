@@ -29,12 +29,29 @@ Os ids serão transpilados com a notação `[[]]` e os textos com a notação `{
 </winnetou>
 ----
 
+=== Opções do elements e descrição do constructo
+
+Elements são definidos com a notação `{{}}` e podem ser obrigatórios ou opcionais e podem já vir com um valor padrão caso não seja definido na hora da criação. Use `?` para tornar opcional e `%` para informar uma descrição.
+
+Use o atributo `description` na tag `winnetou` para definir uma descrição para a futura classe do seu constructo.
+
+./constructos/componentes_básicos.html
+[source,html]
+----
+<winnetou description="Botão simples para executar uma função">
+  <button id="[[btSimples]]" onclick="{{?action%Função a ser chamada}}">{{text%Texto do botão}}</button>
+</winnetou>
+----
+
+No editor Visual Studio Code use `  "html.validate.scripts": false ` no seu arquivo de configurações para que elements não gerem erros no seu html.
+
+
 == Winnetou Bundle Release (WBR)
 
 É o responsável pela transpilação dos arquivos html em classes javascript.
 Após criar os constructos use o comando `node wbr` e suas classes de constructos já estarão prontas para uso.
 
-== Classe de constructos.
+== Classe de constructos
 
 Para usar os constructos faça o import da classe Winnetou principal e chame os métodos pelo nome dos ids dos componentes. O método retorna dois parâmetros: code e ids.
 
