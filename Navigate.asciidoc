@@ -1,0 +1,60 @@
+= Navigate
+
+Rotas e interação entre telas de um app WinnetouJs. Para as rotas funcionarem alterando a url do aplicativo é necessário que se tenha um servidor. Arquivos html simples devem usar `W.pass` e não `W.navigate`.
+
+== createRoutes
+
+Método responsável por criar as rotas do aplicativo. As rotas podem ser estáticas ou receber parâmetros, sendo estes passados para a função chamada como parâmetros de função. Ações que não alteram a url são definidas sem o "/" inicial e são invocados pelo `pass`.
+
+[source,javascript]
+----
+import { W } from "./winnetou.js";
+import render from "./render.js";
+import { likes, profile, guestProfile, notFound } from "./profile.js";
+
+export default function routes() {
+  W.createRoutes(
+    {
+      "/": render,
+      "/profile/:user/:post/:comment/:likes": (
+        user,
+        post,
+        comment,
+        likes_
+      ) => {
+        likes(user, post, comment, likes_);
+      },
+      "/profile": profile,
+      "/404": notFound,
+      "/:user": user => guestProfile(user),
+      "menu":showMenu();
+      options,
+      themes
+    },
+    {
+      onBack: () => {
+        // alert("onback funcionando");
+      },
+      onGo: () => {
+        // alert("ongo ok");
+      },
+    }
+  );
+}
+----
+
+== navigate e pass
+
+Método responsável por chamar a rota. O pass não altera a url.
+
+[source,javascript]
+----
+W.navigate("/profile");
+W.navigate(`/${myUserId}`);
+W.pass("themes");
+W.pass("menu");
+----
+
+== onBack e onGo
+
+São rotinas padrão para serem executadas toda vez que o usuário voltar ou avançar no histórico do navegador. 

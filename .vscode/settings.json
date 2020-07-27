@@ -3,5 +3,8 @@
         "activityBar.background": "#0F3421",
         "titleBar.activeBackground": "#15492E",
         "titleBar.activeForeground": "#F3FCF7"
-    }
+    },
+    "cSpell.words": [
+        "prepend"
+    ]
 }
