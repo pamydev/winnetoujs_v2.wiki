@@ -1,0 +1,103 @@
+= Constructos
+
+A base do framework Winnetou são os constructos, o poder de transformar html em javascript reutilizável. Para isso o bundler `wbr` irá transpilar os arquivos `htm` e `html` em classes javascript.
+
+== Arquivo de configuração
+
+Para que o wbr saiba em que pasta procurar pelos arquivos dos constructos é necessário criar um arquivo chamado `win.config.js` na pasta raiz com a seguinte configuração:
+
+----
+module.exports = {
+  constructosPath: "./constructos",
+  entry: "./main.js",
+  out: "./release",
+};
+----
+
+Em `constructosPath` deve-se definir a pasta onde serão armazenados os arquivos html dos constructos.
+
+== Html dos constructos
+
+Para se criar um constructo, é necessário usar a tag `<winnetou></winnetou>`. 
+Os ids serão transpilados com a notação `[[]]` e os textos com a notação `{{}}`.
+
+./constructos/componentes_básicos.html
+[source,html]
+----
+<winnetou>
+  <button id="[[btSimples]]" onclick="{{action}}">{{text}}</button>
+</winnetou>
+----
+
+== Winnetou Bundle Release (WBR)
+
+É o responsável pela transpilação dos arquivos html em classes javascript.
+Após criar os constructos use o comando `node wbr` e suas classes de constructos já estarão prontas para uso.
+
+== Classe de constructos.
+
+Para usar os constructos faça o import da classe Winnetou principal e chame os métodos pelo nome dos ids dos componentes. O método retorna dois parâmetros: code e ids.
+
+[source,javascript]
+----
+import { W } from "./winnetou.js";
+let btn = W.btSimples({
+      text: "Camila Amigos",
+      action: "verPerfil()",
+    });
+
+//btn.ids.btSimples == "btnSimples-win-1"
+----
+
+O id do componente é gerado automaticamente, a não ser que um `identifier` seja disponibilizado na hora da criação do constructos. O padrão dos ids criados são `id_original-win-identifier`.
+
+[source,javascript]
+----
+import { W } from "./winnetou.js";
+let btn = W.btSimples({
+      text: "Perfil de Camila",
+      action: "verPerfil()",
+    },{
+        identifier:"btnCamila"
+    });
+
+//btn.ids.btSimples == "btnSimples-win-btnCamila"
+----
+
+
+== Create
+
+É o método create da classe Winnetou que irá dar o render em nosso componente.
+
+[source,javascript]
+----
+W.create(btn.code,"#app")
+----
+
+Existem dois parâmetros que podem ser passados: `clear` e `reverse` para se limpar o output ao criar o constructos e para se inserir na frente dos outros elementos, respectivamente.
+
+[source,javascript]
+----
+W.create(btn.code,"#app",{
+    clear:true
+})
+
+W.create(W.btSimples({
+    text: "Camila Amigos",
+    action: "verPerfil()",
+}).code,"#app",{
+    reverse:true
+})
+----
+
+== Destroy
+
+Desconstrói um constructo.
+
+[source,javascript]
+----
+W.destroy(btn.ids.btSimples);
+----
+
+
+
