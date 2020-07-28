@@ -31,7 +31,7 @@ Os ids serão transpilados com a notação `[[]]` e os textos com a notação `{
 
 === Opções do elements e descrição do constructo
 
-Elements são definidos com a notação `{{}}` e podem ser obrigatórios ou opcionais e podem já vir com um valor padrão caso não seja definido na hora da criação. Use `?` para tornar opcional e `%` para informar uma descrição.
+Elements são definidos com a notação `{{}}` e podem ser obrigatórios ou opcionais, podendo também ser adicionada uma descrição para o mesmo. Use `?` para tornar opcional e `%` para informar uma descrição.
 
 Use o atributo `description` na tag `winnetou` para definir uma descrição para a futura classe do seu constructo.
 

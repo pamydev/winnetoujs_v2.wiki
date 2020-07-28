@@ -1,0 +1,37 @@
+= Event Handler
+
+O WinnetouJs trás nativamente sua solução para lidar com eventos.
+
+== On
+
+Para adicionar um  evento a um elemento use o método `Winnetou.On()`
+
+[source,javascript]
+----
+  W.on("click", ".btn", target => {
+    console.log("fui clicado");
+  // mudar o botão de cor
+  W.select("#" + target.id).css("backgroundColor", "red");
+
+  // pegar um attr do botão
+  console.log(target.getAttribute("data-user"));
+
+  // pegar o id do botão
+  console.log(target.id);
+  });
+----
+
+O WinnetouJs irá armazenar a ação e fazer uma comparação sempre que um novo evento for adicionado, evitando assim de um evento ser duplicado.
+
+== click
+
+O único evento nativo tratado pelo WinnetouJs é o click, uma vez que o algoritmo irá detectar se a tela é touch e usar o método apropriado. Para melhorar a experiência do usuário recomenda-se usar sempre o método click nativo Winnetou e deixar o on para outros eventos.
+
+[source,javascript]
+----
+  W.click(".btn", e => {
+    let c = parseInt(W.getMutable("comentarios") || "0");
+    c++;
+    W.setMutable("comentarios", c.toString());
+  });
+----
