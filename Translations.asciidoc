@@ -1,0 +1,92 @@
+= Translations
+
+Para usar as traduções Winnetou deve-se configurar o win.config.json
+
+[source,javascript]
+----
+{  
+  "folderName": "/",
+  "defaultLang": "en-us"
+}
+----
+
+O folderName é importante para saber o caminho da tradução.
+
+== Lang
+
+Para usar as traduções use o método `W.lang` antes de chamar a função principal do app.
+
+[source,javascript]
+----
+import { W } from "./winnetou.js";
+import routes from "./routes.js";
+// Sempre use a extensão .js para evitar erros
+
+routes();
+W.lang(() => W.navigate("/"));
+----
+
+== Arquivo de traduções
+
+Os arquivos xml de tradução devem ficar dentro da pasta `/translations` na pasta raiz do wbr.
+
+pt-br.xml
+[source,html]
+----
+<winnetou>
+	<welcome>
+		Bem-vindo visitante!
+	</welcome>
+	<nameInsert>
+		Insira seu nome
+	</nameInsert>
+</winnetou>
+----
+
+en-us.xml
+[source,html]
+----
+<winnetou>
+	<welcome>
+		Welcome Guest!
+	</welcome>
+	<nameInsert>
+		Insert your name
+	</nameInsert>
+</winnetou>
+----
+
+O WBR irá transpilar o arquivo xml indicado no win.config.json em um objeto para ser usado dentro do js.
+
+== Usando as strings
+
+A classe Winnetou terá um objeto chamado `strings` que conterão todas as strings da tradução escolhida.
+
+[source,javascript]
+----
+  let post = W.post({
+    actionMyProfile: "W.navigate('/profile')",
+    actionProfile:
+      "W.navigate('/profile/Winnetou/post21/comment100/likes300')",
+    nome: W.strings.welcome,
+    post: "Entendendo de vez o WinnetouJs",
+    comentarios: { mutable: "comentarios" },
+    curtidas: { mutable: "curtidas" },
+    Compartilhamentos: { mutable: "compartilhamentos" },
+  });
+----
+
+== Mudando a tradução
+
+Para mudar a tradução use o método `W.changeLang`, a tradução escolhida será carregada e o app atualizado. A tradução escolhida ficará salva no client-side.
+
+[source,javascript]
+----
+  W.create(
+    W.btSimples({
+      text: "PT-BR",
+      action: "W.changeLang('pt-br')",
+    }).code,
+    "#app"
+  );
+----
