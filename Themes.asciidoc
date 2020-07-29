@@ -1,0 +1,55 @@
+= Themes
+
+Use `Winnetou.newTheme()` para alterar o tema rapidamente de seu app e mantê-lo salvo no dispositivo do seu cliente.
+
+== Configurando uma folha de estilo para usar Winnetou Themes
+
+[source,css]
+----
+:root {
+    --main-bg-color: #222;
+    --main-fg-color: #eee;
+}
+body,
+html {
+    background-color: var(--main-bg-color);
+    color: var(--main-fg-color);
+}
+----
+
+No `root` se define as cores e os estilos que serão usados como variáveis. Logo abaixo se usa essas variáveis para alterar as variáveis css.
+
+== Usando o Winnetou Themes
+
+[source,html]
+----
+<button onclick="darkTheme()">Dark</button>
+<button onclick="lightTheme()">Light</button>
+<button onclick="colorTheme()">Colorful</button>
+
+----
+
+[source,javascript]
+----
+window.darkTheme = () => {
+    W.newTheme({
+        "--main-bg-color": "#333",
+        "--main-fg-color": "#ddd",
+    });
+}
+
+window.lightTheme = () => {
+    W.newTheme({
+        "--main-bg-color": "#ddd",
+        "--main-fg-color": "#333",
+    });
+}
+
+window.colorTheme = () => {
+    W.newTheme({
+        "--main-bg-color": "#999",
+        "--main-fg-color": "#0f0",
+    });
+}
+
+----
