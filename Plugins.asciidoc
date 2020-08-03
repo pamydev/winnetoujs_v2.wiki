@@ -1,0 +1,51 @@
+= Plugins
+
+Cada arquivo de constructo pode ser considerado um plugin, uma vez que pode ser importado para a pasta de Constructos a qualquer momento.
+
+Um arquivo de constructos pode também conter seus próprios scripts .js e seus próprios estilos .sass .scss ou .css, e este devem ser colocados nas suas respectivas pastas.
+
+Um exemplo poderoso de plugin Winnetou é o slideScreen. 
+
+https://github.com/kauesedrez/winnetou_slidescreen;
+
+Nele existem dois arquivos, `slideScreen.html` e `slideScreen.js`. Devem ser colocados na pasta constructos e js respectivamente.
+
+Após isso, basta importar a classe para o ponto de entrada definido no `win.config.js` e usar no seu código.
+
+== Criando um plugin
+
+Plugins Winnetou são classes ES6 que podem ou não importar a classe Winnetou como dependência. Se importar a classe Winnetou deve-se ter cuidado com os caminhos relativos de importação, a boa prática é sempre um folder abaixo.
+
+Use o jsdoc para explicar o funcionamento do plugin.
+
+./constructos/meuPlugin.html
+[source,html]
+----
+<winnetou>
+  <span class="spanAlert" id="[[spanAlert]]">
+    {{mensagem}}
+  </span>
+</winnetou>
+----
+
+./jsOrigin/meuPlugin.js
+[source,javascript]
+----
+import { Winnetou, Constructos} from "../winnetou.js";
+
+export function meuAlert( msg ){
+    let al = Constructos.spanAlert({ mensagem: msg })
+    Winnetou.create(al.ids.spanAlert, "body");
+}
+----
+
+Para usar no nosso código o plugin basta importar o plugin no nosso `main.js`
+
+./jsOrigin/main.js
+[source,javascript]
+----
+import { Winnetou, Constructos, Strings} from "../winnetou.js";
+import { meuAlert } from "./meuPlugin.js"
+
+meuAlert("olá mundo");
+----
