@@ -1,51 +1,47 @@
 = Plugins
 
-Cada arquivo de constructo pode ser considerado um plugin, uma vez que pode ser importado para a pasta de Constructos a qualquer momento.
+O WinnetouJs usa o npm para organizar seus plugins. 
 
-Um arquivo de constructos pode também conter seus próprios scripts .js e seus próprios estilos .sass .scss ou .css, e este devem ser colocados nas suas respectivas pastas.
+Um plugin winnetou deve conter "win-" em seu nome, por exemplo: "win-slidescreen".
 
-Um exemplo poderoso de plugin Winnetou é o slideScreen. 
+Instale o plugin normalmente como um pacote node dentro do seu projeto com
 
-https://github.com/kauesedrez/winnetou_slidescreen;
+----
+npm install win-slidescreen
+----
 
-Nele existem dois arquivos, `slideScreen.html` e `slideScreen.js`. Devem ser colocados na pasta constructos e js respectivamente.
+Os plugins podem conter arquivos html de constructos, o wbr irá ler todos os plugins winnetou dentro da pasta node_modules e compilar junto com os constructos do seu projeto, fazendo um único bundle.
 
-Após isso, basta importar a classe para o ponto de entrada definido no `win.config.js` e usar no seu código.
+== Usando plugins sem precisar compilar
+
+Para usar os plugins sem precisar compilar para ver as modificações, faça todos os imports usando os caminhos relativos. Se você fizer o import com ES6 referenciando apenas pelo node dos módulos irá funcionar apenas depois de compilar com o wbr.
+
+No seu entry JS (caso seu js esteja em './js'):
+[source,javascript]
+----
+import {
+  screenScroll,
+  slideScreen,
+} from "../node_modules/win-slidescreen/src/slideScreen.js";
+----
+
+No seu entry SASS (caso o sass esteja em './sass'):
+[source,css]
+----
+@import "../node_modules/win-slidescreen/src/slideScreen.scss";
+----
 
 == Criando um plugin
 
-Plugins Winnetou são classes ES6 que podem ou não importar a classe Winnetou como dependência. Se importar a classe Winnetou deve-se ter cuidado com os caminhos relativos de importação, a boa prática é sempre um folder abaixo.
+Para criar um plugin você deve usar o export para exportar a função criada no seu js. Se for usar constructos, crie arquivos html e se precisar de folhas de estilos use o scss.
 
-Use o jsdoc para explicar o funcionamento do plugin.
+Caso o seu js precise acessar as funções Winnetou faça o import usando o caminho relativo, lembrando que o winnetoujs exporta a classe através da variável "W":
 
-./constructos/meuPlugin.html
-[source,html]
-----
-<winnetou>
-  <span class="spanAlert" id="[[spanAlert]]">
-    {{mensagem}}
-  </span>
-</winnetou>
-----
-
-./jsOrigin/meuPlugin.js
 [source,javascript]
 ----
-import { Winnetou, Constructos} from "../winnetou.js";
-
-export function meuAlert( msg ){
-    let al = Constructos.spanAlert({ mensagem: msg })
-    Winnetou.create(al.ids.spanAlert, "body");
-}
+import { W } from "../../winnetoujs/src/_winnetouBase.js";
 ----
 
-Para usar no nosso código o plugin basta importar o plugin no nosso `main.js`
+Após a criação publique no npm.
 
-./jsOrigin/main.js
-[source,javascript]
-----
-import { Winnetou, Constructos, Strings} from "../winnetou.js";
-import { meuAlert } from "./meuPlugin.js"
 
-meuAlert("olá mundo");
-----
