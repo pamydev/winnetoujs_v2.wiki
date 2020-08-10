@@ -86,7 +86,7 @@ index.html
 ----
 
 styles.scss
-[source,css]
+[source,scss]
 ----
 // base Winnetou Icons Style
 .winIcons {
