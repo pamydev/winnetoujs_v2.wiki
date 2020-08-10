@@ -1,0 +1,128 @@
+= Icons
+
+O WinnetouJs trás nativamente sua própria solução de ícones para não precisar carregar toda um fonte de pacote de ícones para o bundle do código final. Basta colocar os ícones SVG que você irá usar na pasta de ícones do seu projeto, compilar o wbr e depois usar o ícone como um constructo qualquer.
+
+== Configuração
+
+Para usar, a primeira coisa a ser feita é definir a pasta de ícones no seu `win.config.js`. Se formos usar ícones coloridos devemos especificar o caminho para os `coloredIcons`:
+
+[source,javascript]
+----
+export default {
+  constructosPath: "./constructos",
+  entry: "./js/app.js",
+  out: "./release",
+  folderName: "/",
+  icons: "./icons",
+  coloredIcons: "./coloredIcons",
+  sass: "./sass",
+};
+----
+
+== Compilação
+
+Agora coloque os ícones SVG que você irá utilizar na pasta `./icons` definida no seu win.config.js e rode o `node wbr`. Pronto, seus ícones já estarão disponível para serem usados na classe `Constructos`.
+
+== Utilização
+
+Basta chamar o método do constructo. A lógica utilizada para o nome do constructo é baseada no nome do folder de origem, por exemplo, se o caminho for `./icons/trash.svg` o constructo será `Constructos.icons_trash()`. Pode-se se separar por pastas a vontade caso se queira organizar melhor, exemplo: `./icons/material/dark/trash.svg` se torna `Constructos.icons_material_dark_trash()`.
+
+O constructo dos ícones recebe apenas um `element`: `class` que serve para atribuirmos uma classe específica para o nosso ícone.
+
+App.js
+[source,javascript]
+----
+import { Constructos, Winnetou } from "../winnetou.js";
+
+// ícone simples
+Winnetou.create(Constructos.icons_delete().code, "#app");
+
+// ícone dual tone
+Winnetou.create(
+  Constructos.icons_compass({ class: "dualTone" }).code,
+  "#app"
+);
+
+// ícone colorido
+Winnetou.create(Constructos.coloredIcons_camera().code, "#app");
+
+// ícone colorido
+Winnetou.create(Constructos.coloredIcons_tropical().code, "#app");
+
+// ícone colorido colocado na pasta de ícones normais
+Winnetou.create(Constructos.icons_tropical().code, "#app");
+----
+
+== Sass
+
+Para estilizar os ícones use a classe `winIcons` e `winColoredIcons`. Para ícones dual-tone normalmente obtidos no fontawesome, use as classes `fa-primary` e `fa-secondary`, conforme exemplo.
+
+Não esqueça de compilar o sass com o wbr e de usar o link no html para seu bundle css.
+
+index.html
+[source,html]
+----
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0"
+    />
+    <title>Teste ícones</title>
+    <link
+      rel="stylesheet"
+      href="./release/bundleWinnetouStyles.min.css"
+    />
+  </head>
+  <body>
+    <div id="app"></div>
+
+    <script type="module" src="./js/app.js"></script>
+  </body>
+</html>
+----
+
+styles.scss
+[source,css]
+----
+// base Winnetou Icons Style
+.winIcons {
+  width: 55px;
+  height: 55px;
+  &:hover {
+    fill: blue;
+    cursor: pointer;
+  }
+}
+
+// base Winnetou Colored Icons Style
+.winColoredIcons {
+  width: 55px;
+  height: 55px;
+  &:hover {
+    cursor: pointer;
+  }
+}
+
+// dual tone icons
+.dualTone {
+  .fa-primary {
+    fill: green;
+  }
+  .fa-secondary {
+    fill: #72c308;
+  }
+  &:hover {
+    .fa-primary {
+      fill: rgb(18, 52, 102);
+    }
+    .fa-secondary {
+      fill: #c308aa;
+    }
+  }
+}
+
+----
+
