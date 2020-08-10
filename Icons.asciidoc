@@ -50,6 +50,7 @@ Winnetou.create(Constructos.coloredIcons_camera().code, "#app");
 Winnetou.create(Constructos.coloredIcons_tropical().code, "#app");
 
 // ícone colorido colocado na pasta de ícones normais
+// [!] NÃO FAÇA ISSO
 Winnetou.create(Constructos.icons_tropical().code, "#app");
 ----
 
